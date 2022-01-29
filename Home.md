@@ -1,1 +1,1 @@
-Welcome to the vegancheck.me wiki!
+Please refer to the [VeganCheck.me API documentation V0](https://github.com/JokeNetwork/vegancheck.me/wiki/VeganCheck.me-API-documentation)
