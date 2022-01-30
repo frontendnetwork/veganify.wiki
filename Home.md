@@ -137,7 +137,7 @@ The following error responses can be expected:
     "message": "Try again after 24 hours"
   }
   ````
-* `504` - The database server took to long to respond, please try again later:
+* `504` - The database server took to long to respond, please try again later (Timeout after 5 seconds):
   ````json
   {
     "code": "gateway_timeout",
