@@ -50,7 +50,7 @@ import requests
 
 reqUrl = "https://vegancheck.me/api/v0/product?product=12345"
 headersList = {
- "AUTH-KEY": "pub"
+ "AUTH-KEY": "alpha"
 }
 response = requests.request("POST", reqUrl, headers=headersList)
 print(response.json())
