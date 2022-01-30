@@ -1,6 +1,8 @@
 ## Example codes
 Replace _alpha_ in the following examples with your own `AUTH-KEY` to make sure you're not getting a [429 error](https://github.com/JokeNetwork/vegancheck.me/wiki#error-responses).
 
+Please use those examples only as a reference, always check if there is an error code thrown and validate your request.
+
 ### Simple requests
 #### Simple PHP request
   ````php
@@ -56,8 +58,24 @@ Replace _alpha_ in the following examples with your own `AUTH-KEY` to make sure 
   Console.WriteLine(result);
   ````
 
-### Get specific information
+### Specific Requests
+#### PHP
+````php
+<?php 
+$opts = [
+      "http" => [
+          "method" => "GET",
+          "header" => "AUTH-KEY: alpha\r\n",
+          "ignore_errors" => true
+      ]
+  ];
+$context = stream_context_create($opts);
+$file = file_get_contents('https://vegancheck.me/api/v0/product?product=12345', false, $context);
+$json = json_decode($file);
 
+echo $json->data->name.$json->data->is_vegan;
+?>
+````
 #### Javascript + HTML
   ````html
   <script>
