@@ -1,4 +1,9 @@
 ## Example codes
+**Already available:** [Simple PHP](#simple-php-request) • [PHP](#php) • [Simple JavaScript](s#simple-javascript-fetch-request) • [JavaScript + HTML](#javascript--html) • [Simple Python](#simple-python-request) • [Python](#python) • [Simple C#](#simple-c-request)
+
+**Coming up:** Vue.js • Angular.js • React.js • Feel free to contribute yourself!
+***
+
 Replace _alpha_ in the following examples with your own `AUTH-KEY` to make sure you're not getting a [429 error](https://github.com/JokeNetwork/vegancheck.me/wiki#error-responses).
 
 Please use those examples only as a reference, always check if there is an error code thrown and validate your request.
@@ -39,8 +44,18 @@ Please use those examples only as a reference, always check if there is an error
     console.log(data);
   })
   ````
+#### Simple Python request
+````py
+import requests
 
-#### Simple C# Request
+reqUrl = "https://vegancheck.me/api/v0/product?product=12345"
+headersList = {
+ "AUTH-KEY": "pub"
+}
+response = requests.request("POST", reqUrl, headers=headersList)
+print(response.json())
+````
+#### Simple C# request
   ````c#
   var client = new HttpClient();
   var request = new HttpRequestMessage();
@@ -101,3 +116,18 @@ echo $json->data->name.$json->data->is_vegan;
 
   <p id="result"></p>
   ````
+
+#### Python
+````py
+import requests
+
+reqUrl = "https://vegancheck.me/api/v0/product?product=12345"
+headersList = {
+ "AUTH-KEY": "alpha"
+}
+response = requests.request("POST", reqUrl, headers=headersList)
+
+name = response.json()['data']['name']
+is_vegan = response.json()['data']['is_vegan']
+print("Is '{}' vegan? {}".format(name, is_vegan))
+````
