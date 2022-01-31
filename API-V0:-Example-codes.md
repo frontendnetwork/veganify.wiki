@@ -95,19 +95,19 @@ echo $json->data->name.$json->data->is_vegan;
 ````php
 <?php
 // Call with cURL
-$url = "https://vegancheck.me/api/v0/product?product=12345";
+$ch = curl_init();
+curl_setopt($ch, CURLOPT_URL, 'https://vegancheck.me/api/v0/product');
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+curl_setopt($ch, CURLOPT_POST, 1);
+curl_setopt($ch, CURLOPT_POSTFIELDS, '{"product": "12345"}');
 
-$curl = curl_init($url);
-curl_setopt($curl, CURLOPT_URL, $url);
-curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+$headers = array();
+$headers[] = 'Auth-Key: alpha';
+$headers[] = 'Content-Type: application/json';
+curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
 
-$headers = array(
-   "AUTH-KEY: alpha",
-);
-curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
-
-$resp = curl_exec($curl);
-curl_close($curl);
+$resp = curl_exec($ch);
+curl_close($ch);
 
 $data = json_decode($resp);
 $status = $data->status;
