@@ -36,21 +36,23 @@ If you need your own key with a higher limit, please contact us at info@philip.m
 The following parameters are available as of now:
 | parameter | usage                               | method              |
 |-----------|-------------------------------------|---------------------|
-| product   | transmit the barcode of the product | url-parameter       |
-| ean       | transmit the barcode of the product | post (form-encoded) |
+| product   | transmit the barcode of the product | GET (URL-param)     |
+| product   | transmit the barcode of the product | POST (as JSON)      |
 
 * The URL-parameter `product` can be passed directly through the url of the request as in:
   ````bash
-   curl -X GET https://vegancheck.me/api/v0/product?product={productcode}
+   curl -X GET \
+  'https://vegancheck.me/api/v0/product?product={productcode}' \
+  --header 'AUTH-KEY: alpha'
   ````
 
-* The post-parameter `ean` can be passed through the request together with a `form-encoded` header:
+* The post-parameter `product` can be passed through the request together with a `form-encoded` header:
   ````bash
   curl -X POST \
-    'https://vegancheck.me/api/v0/product' \
-    --header 'AUTH-KEY: alpha' \
-    --header 'Content-Type: application/x-www-form-urlencoded' \
-    --data-urlencode 'ean={productcode}'
+  'https://vegancheck.me/api/v0/product' \
+  --header 'AUTH-KEY: alpha' \
+  --header 'Content-Type: application/json' \
+  -d '{"ean": "{productcode}"}'
   ````
 
 Both requests get you the exact same results and you can use the one you like more. At least one of those methods is required, otherwise the API will throw an error. 
