@@ -77,6 +77,7 @@ print(response.json())
 #### PHP
 ````php
 <?php 
+// Call with file_get_contents() [Discouraged]
 $opts = [
       "http" => [
           "method" => "GET",
@@ -89,6 +90,37 @@ $file = file_get_contents('https://vegancheck.me/api/v0/product?product=12345', 
 $json = json_decode($file);
 
 echo $json->data->name.$json->data->is_vegan;
+?>
+````
+````php
+<?php
+// Call with cURL
+$url = "https://vegancheck.me/api/v0/product?product=12345";
+
+$curl = curl_init($url);
+curl_setopt($curl, CURLOPT_URL, $url);
+curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+
+$headers = array(
+   "AUTH-KEY: alpha",
+);
+curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
+
+$resp = curl_exec($curl);
+curl_close($curl);
+
+$data = json_decode($resp);
+$status = $data->status;
+
+if ($status == "200"){
+	echo $data->data->name.' '.$data->data->is_vegan;
+}
+elseif ($status == "404"){
+	echo "Not found in database!";
+}
+elseif ($status == "429"){
+	echo "Ratelimit exceeded for today :(";
+}
 ?>
 ````
 #### Javascript + HTML
