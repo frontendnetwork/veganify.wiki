@@ -85,7 +85,8 @@ A successful request will throw a result like this:
 Please note:
 * The field `nutriscore` will always return `n/a` when `data_source→database` is OpenBeautyFacts, Brocade.io or Open EAN Database. 
 * The field `not_tested_on_animals` will always return `n/a` if `data_source→database` is **not** OpenBeautyFacts. 
-* All fields, except `name`, will return `n/a` if `data_source→database` is Open EAN Database.
+* The field `contains_palmoil` will always return `n/a` if `data_source→database` is **not** OpenBeautyFacts or OpenFoodFacts.
+* The field `is_vegan` may return `likely` if `data_source→database` is Open EAN Database.
 * `n/a` is not an error but just means that we don't have any data about the field.
 
 #### Error responses
