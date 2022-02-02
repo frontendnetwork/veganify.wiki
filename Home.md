@@ -7,7 +7,9 @@
 
 
 ## Introduction
-The VeganCheck.me API is currently in it's early **alpha**-phase. 
+The VeganCheck.me API is currently in it's **alpha**-phase. 
+
+You can find monitoring for it [here](https://stats.uptimerobot.com/LY1gRuP5j6).
 
 The API combines **parts** of the [OpenFoodFacts Database](https://openfoodfacts.org/), the [OpenBeautyFacts Database](https://openbeautyfacts.org/), the [Brocade.io Database](https://brocade.io) and the [Open EAN/GTIN Database](https://opengtindb.org).
 It gives out the following information about a product through the products EAN/UPC/GTIN code:
