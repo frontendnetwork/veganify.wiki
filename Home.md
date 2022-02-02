@@ -27,10 +27,7 @@ The APIs base path is `https://api.vegancheck.me/v0/product` and gives out a JSO
 ### Authenticate
 To use the API, you currently have to authenticate using the non-standard HTTP-Header `AUTH-KEY`.
 
-For testing purposes, you can use the key "alpha", but as of now, it is limited to 5 requests/day. 
-If you need your own key with a higher limit, please contact us at info@philip.media.
-
-**Attention:** We're planning to drop the authentication and implement a general rate limit of 1,000 requests/day. 
+You can use the key "alpha". 
 
 ### Parameters
 The following parameters are available as of now:
