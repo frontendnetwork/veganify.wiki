@@ -20,7 +20,7 @@ Please use those examples only as a reference, always check if there is an error
       ]
   ];
   $context = stream_context_create($opts);
-  $file = file_get_contents('https://vegancheck.me/api/v0/product?product=12345', false, $context);
+  $file = file_get_contents('https://api.vegancheck.me/v0/product?product=12345', false, $context);
   echo $file;
   ?>
   ````
@@ -34,7 +34,7 @@ Please use those examples only as a reference, always check if there is an error
   let bodyContent = new FormData();
   bodyContent.append("ean", "12345");
 
-  fetch("https://vegancheck.me/api/v0/product", { 
+  fetch("https://api.vegancheck.me/v0/product", { 
     method: "POST",
     body: bodyContent,
     headers: headersList
@@ -48,7 +48,7 @@ Please use those examples only as a reference, always check if there is an error
 ````py
 import requests
 
-reqUrl = "https://vegancheck.me/api/v0/product?product=12345"
+reqUrl = "https://api.vegancheck.me/v0/product?product=12345"
 headersList = {
  "AUTH-KEY": "alpha"
 }
@@ -59,7 +59,7 @@ print(response.json())
   ````c#
   var client = new HttpClient();
   var request = new HttpRequestMessage();
-  request.RequestUri = new Uri("https://vegancheck.me/api/v0/product");
+  request.RequestUri = new Uri("https://api.vegancheck.me/v0/product");
   request.Method = HttpMethod.Post;
 
   request.Headers.Add("AUTH-KEY", "alpha");
@@ -86,7 +86,7 @@ $opts = [
       ]
   ];
 $context = stream_context_create($opts);
-$file = file_get_contents('https://vegancheck.me/api/v0/product?product=12345', false, $context);
+$file = file_get_contents('https://api.vegancheck.me/v0/product?product=12345', false, $context);
 $json = json_decode($file);
 
 echo $json->data->name.$json->data->is_vegan;
@@ -96,7 +96,7 @@ echo $json->data->name.$json->data->is_vegan;
 <?php
 // Call with cURL
 $ch = curl_init();
-curl_setopt($ch, CURLOPT_URL, 'https://vegancheck.me/api/v0/product');
+curl_setopt($ch, CURLOPT_URL, 'https://api.vegancheck.me/v0/product');
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
 curl_setopt($ch, CURLOPT_POST, 1);
 curl_setopt($ch, CURLOPT_POSTFIELDS, '{"product": "12345"}');
@@ -133,7 +133,7 @@ elseif ($status == "429"){
   let bodyContent = new FormData();
   bodyContent.append("ean", "12345");
 
-  fetch("https://vegancheck.me/api/v0/product", {
+  fetch("https://api.vegancheck.me/v0/product", {
       method: "POST",
       body: bodyContent,
       headers: headersList
@@ -153,7 +153,7 @@ elseif ($status == "429"){
 ````py
 import requests
 
-reqUrl = "https://vegancheck.me/api/v0/product?product=12345"
+reqUrl = "https://api.vegancheck.me/v0/product?product=12345"
 headersList = {
  "AUTH-KEY": "alpha"
 }
