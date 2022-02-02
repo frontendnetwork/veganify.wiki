@@ -22,7 +22,7 @@ It gives out the following information about a product through the products EAN/
 
 ## How to use
 ### JSON End-Point
-The APIs base path is `https://vegancheck.me/api/v0/product` and gives out a JSON response. 
+The APIs base path is `https://api.vegancheck.me/v0/product` and gives out a JSON response. 
 
 ### Authenticate
 To use the API, you currently have to authenticate using the non-standard HTTP-Header `AUTH-KEY`.
@@ -42,14 +42,14 @@ The following parameters are available as of now:
 * The URL-parameter `product` can be passed directly through the url of the request as in:
   ````bash
    curl -X GET \
-  'https://vegancheck.me/api/v0/product?product={productcode}' \
+  'https://api.vegancheck.me/v0/product?product={productcode}' \
   --header 'AUTH-KEY: alpha'
   ````
 
 * The post-parameter `product` can be passed through the request together with a `form-encoded` header:
   ````bash
   curl -X POST \
-  'https://vegancheck.me/api/v0/product' \
+  'https://api.vegancheck.me/v0/product' \
   --header 'AUTH-KEY: alpha' \
   --header 'Content-Type: application/json' \
   -d '{"ean": "{productcode}"}'
