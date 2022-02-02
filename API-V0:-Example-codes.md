@@ -4,8 +4,6 @@
 **Coming up:** Vue.js • Angular.js • React.js • Feel free to contribute yourself!
 ***
 
-Replace _alpha_ in the following examples with your own `AUTH-KEY` to make sure you're not getting a [429 error](https://github.com/JokeNetwork/vegancheck.me/wiki#error-responses).
-
 Please use those examples only as a reference, always check if there is an error code thrown and validate your request.
 
 ### Simple requests
