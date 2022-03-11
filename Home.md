@@ -51,7 +51,7 @@ The following parameters are available as of now:
   'https://api.vegancheck.me/v0/product' \
   --header 'AUTH-KEY: alpha' \
   --header 'Content-Type: application/json' \
-  -d '{"ean": "{productcode}"}'
+  -d '{"product": "{productcode}"}'
   ````
   Please make sure you only post valid JSON requests.
 
