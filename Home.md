@@ -45,7 +45,7 @@ The following parameters are available as of now:
   --header 'AUTH-KEY: alpha'
   ````
 
-* The post-parameter `product` can be passed through the request together with a JSON-header:
+* The post-parameter `product` can be passed through the request together with a `Content-Type: application/json`-header:
   ````bash
   curl -X POST \
   'https://api.vegancheck.me/v0/product' \
@@ -53,6 +53,7 @@ The following parameters are available as of now:
   --header 'Content-Type: application/json' \
   -d '{"ean": "{productcode}"}'
   ````
+  Please make sure you only post valid JSON requests.
 
 Both requests get you the exact same results and you can use the one you like more. At least one of those methods is required, otherwise the API will throw an error. 
 
