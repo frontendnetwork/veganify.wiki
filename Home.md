@@ -45,7 +45,7 @@ The following parameters are available as of now:
   --header 'AUTH-KEY: alpha'
   ````
 
-* The post-parameter `product` can be passed through the request together with a `form-encoded` header:
+* The post-parameter `product` can be passed through the request together with a JSON-header:
   ````bash
   curl -X POST \
   'https://api.vegancheck.me/v0/product' \
