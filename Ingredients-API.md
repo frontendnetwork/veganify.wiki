@@ -1,1 +1,0 @@
-For the Ingredients API refer to [JokeNetwork/is-vegan](https://github.com/JokeNetwork/is-vegan).
