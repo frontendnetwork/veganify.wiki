@@ -1,0 +1,1 @@
+&copy; 2022 VeganCheck.me Contributors, Philip Brembeck, JokeNetwork and Contributors 
